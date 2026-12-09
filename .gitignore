@@ -1,3 +1,35 @@
+# Виртуальное окружение
 .venv/
+
+# Байткод Python
 __pycache__/
+*.py[cod]
+
+# Кеши инструментов
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Сборка и упаковка
+build/
+dist/
+*.egg-info/
+
+# IDE
 .idea/
+.vscode/
+
+# Секреты и локальные настройки
+.env
+.env.*
+!.env.example
+
+# ОС
+.DS_Store
+Thumbs.db
+
+# Логи
+*.log
