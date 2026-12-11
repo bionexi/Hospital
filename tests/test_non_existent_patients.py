@@ -1,5 +1,5 @@
 import pytest
-from hospital import NoPatientError
+from exceptions import NoPatientError
 
 INITIAL_PATIENTS = 200
 

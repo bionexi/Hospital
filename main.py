@@ -1,5 +1,6 @@
 import questionary
-from hospital import Hospital, NoPatientError, NotToLowerStatusError, NotToRaiseStatusError
+from hospital import Hospital
+from exceptions import NoPatientError, NotToLowerStatusError, NotToRaiseStatusError, UserInputError
 
 def main():
     hospital = Hospital()
@@ -10,11 +11,9 @@ def main():
             try:
                 patient_id = int(raw)
             except ValueError:
-                print("Ошибка: ID должен быть целым числом.")
-                continue
+                raise UserInputError("Ошибка: ID должен быть целым числом.")
             if patient_id <= 0:
-                print("Ошибка: ID должен быть больше нуля.")
-                continue
+                raise UserInputError("Ошибка: ID должен быть больше нуля.")
             return patient_id
 
     while True:
@@ -53,7 +52,7 @@ def main():
                         elif agree == "нет":
                             print("Пациент остался в больнице")
                         else:
-                            print("Команда нераспознана")
+                            raise UserInputError("Команда нераспознана")
                     else:
                         print(hospital.status_up(patient_id))
 

@@ -1,12 +1,4 @@
-class NoPatientError(Exception):
-    """Пациента с таким ID не существует"""
-
-class NotToLowerStatusError(Exception):
-    """Ошибка. Нельзя понизить самый низкий статус (наши пациенты не умирают)"""
-
-class NotToRaiseStatusError(Exception):
-    """Пациент уже достиг максимального статуса"""
-
+from exceptions import NoPatientError, NotToLowerStatusError, NotToRaiseStatusError
 
 class Hospital:
     def __init__(self):
